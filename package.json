@@ -1,0 +1,15 @@
+{
+  "name": "orbitpage-cursor-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OrbitPage agent plugin for Cursor",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "check:live": "node scripts/check.mjs --live"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

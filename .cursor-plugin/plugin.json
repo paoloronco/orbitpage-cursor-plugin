@@ -1,0 +1,13 @@
+{
+  "name": "orbitpage",
+  "version": "1.0.0",
+  "description": "Edit and publish your OrbitPage from Cursor. Review page changes before applying them, check publication status, and restore retained versions.",
+  "author": {
+    "name": "OrbitPage"
+  },
+  "homepage": "https://orbitpage.com",
+  "repository": "https://github.com/paoloronco/orbitpage-cursor-plugin",
+  "license": "MIT",
+  "keywords": ["orbitpage", "website", "publishing", "portfolio", "landing-page", "mcp"],
+  "logo": "assets/orbitpage.png"
+}
