@@ -7,9 +7,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => readFileSync(join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
 const expected = [
-  ".cursor-plugin/plugin.json", ".github/workflows/check.yml", "LICENSE",
-  "README.md", "assets/orbitpage.png", "assets/orbitpage.svg", "mcp.json", "package.json",
-  "review-cases.md", "scripts/check.mjs", "skills/orbitpage-manage-page/SKILL.md"
+  ".cursor-plugin/plugin.json", ".github/check.mjs", ".github/workflows/check.yml",
+  "GUIDE.md", "LICENSE", "README.md", "SKILL.md", "assets/cursor-dark.svg",
+  "assets/cursor-light.svg", "assets/orbitpage.png", "assets/orbitpage.svg", "mcp.json", "package.json"
 ].sort();
 
 function files(directory) {
@@ -45,14 +45,20 @@ export function checkPackage() {
   const icon = readFileSync(join(root, "assets/orbitpage.png"));
   assert.equal(icon.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
   assert(icon.readUInt32BE(16) >= 256 && icon.readUInt32BE(16) === icon.readUInt32BE(20));
-  const skill = read("skills/orbitpage-manage-page/SKILL.md");
+  const skill = read("SKILL.md");
   assert.match(skill, /^---\r?\nname: orbitpage-manage-page\r?\ndescription:/);
   for (const tool of ["get_workspace", "get_page", "get_page_capabilities",
     "preview_page_changes", "apply_page_changes", "publish_page",
     "get_publication_status", "list_page_versions", "restore_page_version"]) {
     assert(skill.includes(tool), `Skill is missing ${tool}`);
   }
-  for (const file of expected.filter((name) => !name.endsWith(".png") && name !== "scripts/check.mjs")) {
+  for (const file of ["assets/cursor-light.svg", "assets/cursor-dark.svg"]) {
+    const logo = read(file);
+    assert.match(logo, /<svg\b[^>]*viewBox="0 0 2238\.7 532\.09"/);
+    assert(!/<(?:script|foreignObject|image)\b/i.test(logo), `${file} must be a self-contained vector logo`);
+    assert(!/(?:href|xlink:href)\s*=\s*["'](?:https?:|data:)/i.test(logo), `${file} must not load remote content`);
+  }
+  for (const file of expected.filter((name) => !name.endsWith(".png") && name !== ".github/check.mjs")) {
     const content = read(file);
     assert(!/(?:op_(?:pat|mcp_at|mcp_rt)_[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|[A-Z]:[\\/](?:Users|Sito)[\\/])/i.test(content),
       `${file} contains a private reference or credential-like value`);
@@ -107,7 +113,7 @@ export async function checkLive() {
 
 if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   try {
-    assert(process.argv.slice(2).every((arg) => arg === "--live"), "Usage: node scripts/check.mjs [--live]");
+    assert(process.argv.slice(2).every((arg) => arg === "--live"), "Usage: node .github/check.mjs [--live]");
     checkPackage();
     if (process.argv.includes("--live")) await checkLive();
   } catch (error) {
