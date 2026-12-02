@@ -118,6 +118,7 @@ authenticated acceptance checks on a controlled workspace.
 ## Links
 
 - [OrbitPage](https://orbitpage.com)
+- [Contact the publisher](mailto:contact@orbitpage.com)
 - [Support](https://orbitpage.com/contact)
 - [Privacy](https://orbitpage.com/privacy)
 - [Terms](https://orbitpage.com/terms)

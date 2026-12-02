@@ -8,7 +8,7 @@ const read = (file) => readFileSync(join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
 const expected = [
   ".cursor-plugin/plugin.json", ".github/workflows/check.yml", "LICENSE",
-  "README.md", "assets/orbitpage.png", "mcp.json", "package.json",
+  "README.md", "assets/orbitpage.png", "assets/orbitpage.svg", "mcp.json", "package.json",
   "review-cases.md", "scripts/check.mjs", "skills/orbitpage-manage-page/SKILL.md"
 ].sort();
 
@@ -32,12 +32,17 @@ export function checkPackage() {
   assert.equal(manifest.homepage, "https://orbitpage.com");
   assert.equal(manifest.repository, "https://github.com/paoloronco/orbitpage-cursor-plugin");
   assert.equal(manifest.license, "MIT");
-  assert.equal(manifest.logo, "assets/orbitpage.png");
+  assert.deepEqual(manifest.author, { name: "OrbitPage", email: "contact@orbitpage.com" });
+  assert.equal(manifest.logo, "assets/orbitpage.svg");
+  const svg = read(manifest.logo);
+  assert.match(svg, /<svg\b[^>]*viewBox="0 0 64 64"/);
+  assert(!/<(?:script|foreignObject|image)\b/i.test(svg), "Use the official vector logo without embedded scripts or raster images");
+  assert(!/(?:href|xlink:href)\s*=\s*["'](?:https?:|data:)/i.test(svg), "Logo must be self-contained");
   assert(manifest.description.length > 30 && manifest.description.length < 300);
   assert.deepEqual(json("mcp.json"), {
     mcpServers: { orbitpage: { url: "https://orbitpage.com/mcp" } }
   }, "MCP must use public OAuth discovery without embedded credentials or local commands");
-  const icon = readFileSync(join(root, manifest.logo));
+  const icon = readFileSync(join(root, "assets/orbitpage.png"));
   assert.equal(icon.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
   assert(icon.readUInt32BE(16) >= 256 && icon.readUInt32BE(16) === icon.readUInt32BE(20));
   const skill = read("skills/orbitpage-manage-page/SKILL.md");
