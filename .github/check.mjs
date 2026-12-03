@@ -9,7 +9,8 @@ const json = (file) => JSON.parse(read(file));
 const expected = [
   ".cursor-plugin/plugin.json", ".github/check.mjs", ".github/workflows/check.yml",
   "GUIDE.md", "LICENSE", "README.md", "SKILL.md", "assets/cursor-dark.svg",
-  "assets/cursor-light.svg", "assets/orbitpage.png", "assets/orbitpage.svg", "mcp.json", "package.json"
+  "assets/cursor-light.svg", "assets/orbitpage.png", "assets/orbitpage.svg",
+  "assets/orbitpage-cursor-demo.gif", "assets/orbitpage-cursor-demo.mp4", "mcp.json", "package.json"
 ].sort();
 
 function files(directory) {
@@ -58,7 +59,18 @@ export function checkPackage() {
     assert(!/<(?:script|foreignObject|image)\b/i.test(logo), `${file} must be a self-contained vector logo`);
     assert(!/(?:href|xlink:href)\s*=\s*["'](?:https?:|data:)/i.test(logo), `${file} must not load remote content`);
   }
-  for (const file of expected.filter((name) => !name.endsWith(".png") && name !== ".github/check.mjs")) {
+  const demo = readFileSync(join(root, "assets/orbitpage-cursor-demo.gif"));
+  assert.equal(demo.subarray(0, 6).toString("ascii"), "GIF89a");
+  assert.equal(demo.readUInt16LE(6), 960);
+  assert.equal(demo.readUInt16LE(8), 540);
+  assert(demo.length < 10 * 1024 * 1024, "Keep the inline demo below 10 MiB");
+  const loop = demo.indexOf("NETSCAPE2.0");
+  assert(loop > 0 && demo.subarray(loop + 11, loop + 16).equals(Buffer.from([3, 1, 0, 0, 0])),
+    "The README demo must loop indefinitely");
+  const video = readFileSync(join(root, "assets/orbitpage-cursor-demo.mp4"));
+  assert.equal(video.subarray(4, 8).toString("ascii"), "ftyp");
+  assert(video.length < 25 * 1024 * 1024, "Keep the downloadable demo below 25 MiB");
+  for (const file of expected.filter((name) => !/\.(?:png|gif|mp4)$/.test(name) && name !== ".github/check.mjs")) {
     const content = read(file);
     assert(!/(?:op_(?:pat|mcp_at|mcp_rt)_[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|[A-Z]:[\\/](?:Users|Sito)[\\/])/i.test(content),
       `${file} contains a private reference or credential-like value`);

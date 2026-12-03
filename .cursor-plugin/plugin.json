@@ -1,6 +1,6 @@
 {
   "name": "orbitpage",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Edit and publish your OrbitPage from Cursor. Review page changes before applying them, check publication status, and restore retained versions.",
   "author": {
     "name": "OrbitPage",

@@ -87,7 +87,7 @@ README.md                   Quick start and examples
 GUIDE.md                    Setup, support and contributor reference
 SKILL.md                    Single skill, discovered at the plugin root
 mcp.json                    Remote MCP connection
-assets/                     OrbitPage and Cursor logos
+assets/                     Logos and the looping integration demo
 .cursor-plugin/plugin.json  Cursor plugin identity
 .github/                    CI workflow and package checker
 package.json                Contributor check commands
@@ -127,6 +127,17 @@ Use the acceptance cases below for those checks. Bump `package.json` and
 - Follow Cursor's [brand guidelines](https://cursor.com/brand) and
   [Marketplace Publisher Terms, section 4.6](https://cursor.com/marketplace-publisher-terms).
   Trademark permission is revocable; removal from the Marketplace revokes it.
+
+## Integration demo
+
+The README embeds a silent, 60-second GIF loop and links to the full-resolution
+MP4. GitHub's animation and reduced-motion settings control inline playback.
+The video illustrates a Cursor conversation using the real public
+[creator example](https://orbitpage.com/demos/creator-01) and OrbitPage's actual
+read-only proposal widget. It shows a shorter introduction, a reordered portfolio
+link and explicit approval before publication. The conversation and publication
+sequence are illustrative; no authenticated workspace was changed or tested.
+The editing project and intermediate captures are kept outside this repository.
 
 ## Acceptance cases
 

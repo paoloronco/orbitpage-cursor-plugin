@@ -14,6 +14,10 @@
 Edit and publish your [OrbitPage](https://orbitpage.com) by chatting with Cursor.
 Review a preview, approve the changes, and check the published result.
 
+[![An illustrative Cursor request, OrbitPage preview, approval and published result](./assets/orbitpage-cursor-demo.gif)](./assets/orbitpage-cursor-demo.mp4)
+
+[Watch the 60-second demo](./assets/orbitpage-cursor-demo.mp4)
+
 - Update your bio, links, content blocks and theme.
 - Check publication status and unpublished changes.
 - Browse saved versions and restore one as a private draft.
