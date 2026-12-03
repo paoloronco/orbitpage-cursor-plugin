@@ -118,6 +118,9 @@ Use the acceptance cases below for those checks. Bump `package.json` and
 
 - `assets/orbitpage.svg` is the OrbitPage plugin logo. The PNG is retained for
   existing listing URLs. OrbitPage brand assets are not covered by the code's MIT license.
+- `assets/orbitpage-cursor-lockup.svg` and `assets/orbitpage-cursor-lockup-on-dark.svg`
+  form the README header: the complete OrbitPage wordmark, a vertical separator
+  and the official Cursor lockup. Text is outlined so the header needs no fonts.
 - `assets/cursor-light.svg` and `assets/cursor-dark.svg` are unmodified horizontal
   2D lockups from the official [Cursor brand kit](https://cursor.com/brand).
   Original archive paths: `General Logos/Lockup Horizontal/SVG/LOCKUP_HORIZONTAL_2D_LIGHT.svg`

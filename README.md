@@ -1,12 +1,8 @@
 <p align="center">
-  <a href="https://orbitpage.com"><img src="assets/orbitpage.svg" width="64" height="64" alt="OrbitPage"></a>
-  &nbsp;&nbsp;
-  <a href="https://cursor.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/cursor-dark.svg">
-      <img src="assets/cursor-light.svg" width="200" alt="Cursor">
-    </picture>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/orbitpage-cursor-lockup-on-dark.svg">
+    <img src="assets/orbitpage-cursor-lockup.svg" width="800" alt="OrbitPage | Cursor">
+  </picture>
 </p>
 
 # OrbitPage for Cursor

@@ -10,6 +10,7 @@ const expected = [
   ".cursor-plugin/plugin.json", ".github/check.mjs", ".github/workflows/check.yml",
   "GUIDE.md", "LICENSE", "README.md", "SKILL.md", "assets/cursor-dark.svg",
   "assets/cursor-light.svg", "assets/orbitpage.png", "assets/orbitpage.svg",
+  "assets/orbitpage-cursor-lockup.svg", "assets/orbitpage-cursor-lockup-on-dark.svg",
   "assets/orbitpage-cursor-demo.gif", "assets/orbitpage-cursor-demo.mp4", "mcp.json", "package.json"
 ].sort();
 
