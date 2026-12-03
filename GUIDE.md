@@ -130,14 +130,17 @@ Use the acceptance cases below for those checks. Bump `package.json` and
 
 ## Integration demo
 
-The README embeds a silent, 60-second GIF loop and links to the full-resolution
+The README embeds a silent, 36-second GIF loop and links to the full-resolution
 MP4. GitHub's animation and reduced-motion settings control inline playback.
-The video illustrates a Cursor conversation using the real public
-[creator example](https://orbitpage.com/demos/creator-01) and OrbitPage's actual
-read-only proposal widget. It shows a shorter introduction, a reordered portfolio
-link and explicit approval before publication. The conversation and publication
-sequence are illustrative; no authenticated workspace was changed or tested.
-The editing project and intermediate captures are kept outside this repository.
+The video opens inside a Cursor desktop mockup: the user types, the agent
+proposes moving a portfolio link, and the user approves publication. A phone
+with a 390×844 screen shows the real rendered cards from the public
+[creator example](https://orbitpage.com/demos/creator-01). Text is enlarged for
+readability; card proportions and spacing are preserved as the portfolio moves
+from third to first.
+The conversation and publication sequence are illustrative; no authenticated
+workspace was changed or tested. The editing project and intermediate captures
+are kept outside this repository.
 
 ## Acceptance cases
 
